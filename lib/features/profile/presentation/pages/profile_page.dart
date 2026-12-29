@@ -103,7 +103,7 @@ class ProfilePage extends ConsumerWidget {
                 context,
                 icon: Icons.help_outline,
                 title: 'Ajuda',
-                onTap: () {},
+                onTap: () => context.push(AppRoutes.help),
               ),
               _buildMenuItem(
                 context,

@@ -15,6 +15,27 @@ service cloud.firestore {
       }
     }
 
+    // Reportes de problema e sugestões da tela de Ajuda. O app só cria, em
+    // nome do próprio usuário; a leitura é feita pelo console do Firebase.
+    match /feedback/{feedbackId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.type in ['problem', 'suggestion']
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 10
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.keys().hasOnly(
+          ['uid', 'createdAt', 'type', 'message', 'appVersion', 'device', 'system'])
+        && shortText('appVersion') && shortText('device') && shortText('system');
+
+      function shortText(field) {
+        return !(field in request.resource.data)
+          || (request.resource.data[field] is string
+            && request.resource.data[field].size() <= 200);
+      }
+    }
+
     // Qualquer outra coleção fica bloqueada até ter regras próprias.
     match /{document=**} {
       allow read, write: if false;

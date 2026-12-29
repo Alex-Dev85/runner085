@@ -5,6 +5,9 @@ class AppConstants {
   static const String appName = 'Runner085';
   static const String appVersion = '1.0.0';
 
+  /// E-mail público de suporte. Vazio: a opção de e-mail não aparece na Ajuda.
+  static const String supportEmail = '';
+
   // Firestore collections
   static const String usersCollection = 'users';
   static const String plansCollection = 'training_plans';

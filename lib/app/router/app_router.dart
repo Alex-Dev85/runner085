@@ -7,6 +7,7 @@ import 'package:runner085/app/router/shell_scaffold.dart';
 import 'package:runner085/features/auth/presentation/pages/login_page.dart';
 import 'package:runner085/features/auth/presentation/pages/signup_page.dart';
 import 'package:runner085/features/calendar/presentation/pages/calendar_page.dart';
+import 'package:runner085/features/help/presentation/pages/help_page.dart';
 import 'package:runner085/features/home/presentation/pages/home_page.dart';
 import 'package:runner085/features/onboarding/presentation/pages/onboarding_page.dart';
 import 'package:runner085/features/plans/presentation/pages/plan_detail_page.dart';
@@ -94,6 +95,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.settings,
         name: 'settings',
         builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.help,
+        name: 'help',
+        builder: (context, state) => const HelpPage(),
       ),
       ShellRoute(
         builder: (context, state, child) => ShellScaffold(child: child),
