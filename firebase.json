@@ -2,6 +2,22 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "hosting": {
+    "site": "runner085",
+    "public": "site",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "**/.*"
+    ],
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/privacidade",
+        "type": 302
+      }
+    ]
+  },
   "flutter": {
     "platforms": {
       "android": {

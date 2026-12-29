@@ -6,6 +6,7 @@ import 'package:runner085/app/providers/theme_provider.dart';
 import 'package:runner085/app/router/app_routes.dart';
 import 'package:runner085/core/utils/constants.dart';
 import 'package:runner085/core/utils/extensions.dart';
+import 'package:runner085/core/utils/open_privacy_policy.dart';
 import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
 import 'package:runner085/features/auth/presentation/widgets/change_email_dialog.dart';
 import 'package:runner085/features/auth/presentation/widgets/delete_account_dialog.dart';
@@ -118,6 +119,13 @@ class SettingsPage extends ConsumerWidget {
                 subtitle: Text(ref.watch(currentUserProvider)?.email ?? ''),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => showChangeEmailDialog(context),
+              ),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: const Text('Política de Privacidade'),
+                trailing: const Icon(Icons.open_in_new),
+                onTap: () => openPrivacyPolicy(context),
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:runner085/app/router/app_routes.dart';
 import 'package:runner085/core/utils/constants.dart';
 import 'package:runner085/core/utils/extensions.dart';
+import 'package:runner085/core/utils/open_privacy_policy.dart';
 import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
 import 'package:runner085/features/auth/presentation/widgets/email_suggestion.dart';
 import 'package:runner085/features/onboarding/data/onboarding_repository.dart';
@@ -221,7 +222,12 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                         )
                       : const Text('Criar conta'),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 8),
+                TextButton(
+                  onPressed: () => openPrivacyPolicy(context),
+                  child: const Text('Ver a Política de Privacidade'),
+                ),
+                const SizedBox(height: 8),
 
                 // ── Link para login ────────────────────────────────────
                 Row(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:runner085/core/utils/constants.dart';
 import 'package:runner085/features/help/data/feedback_repository.dart';
 import 'package:runner085/features/help/domain/faq.dart';
 import 'package:runner085/features/help/domain/feedback_report.dart';
@@ -53,6 +54,12 @@ void main() {
     await tester.tap(find.text('Enviar'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('mostra o e-mail de suporte', (tester) async {
+    await pumpHelp(tester);
+    expect(find.text('Escrever por e-mail'), findsOneWidget);
+    expect(find.text(AppConstants.supportEmail), findsOneWidget);
+  });
 
   testWidgets('pergunta abre a resposta', (tester) async {
     await pumpHelp(tester);

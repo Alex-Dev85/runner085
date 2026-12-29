@@ -105,4 +105,4 @@ testar, mas a Play Store recusa) e o Gradle mostra um aviso.
 - [ ] Firebase de produção (`firebase_options_prod.dart`)
 - [x] Ajuda com perguntas frequentes e envio de feedback
 - [x] Exclusão de conta no app
-- [ ] Política de privacidade e página web para pedir a exclusão
+- [x] Política de privacidade e página de exclusão (pasta `site/`, publicada em https://runner085.web.app com `firebase deploy --only hosting`)

@@ -6,7 +6,11 @@ class AppConstants {
   static const String appVersion = '1.0.0';
 
   /// E-mail público de suporte. Vazio: a opção de e-mail não aparece na Ajuda.
-  static const String supportEmail = '';
+  static const String supportEmail = 'calex0373@gmail.com';
+
+  /// Página pública, publicada a partir da pasta `site/`.
+  static const String privacyPolicyUrl =
+      'https://runner085.web.app/privacidade';
 
   // Firestore collections
   static const String usersCollection = 'users';

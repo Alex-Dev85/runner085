@@ -55,4 +55,5 @@ GoogleService-Info.plist
 
 # Firebase CLI
 firebase-debug.log
+.firebase/
 firestore-debug.log
