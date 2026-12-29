@@ -265,7 +265,6 @@ void main() {
       // Os dados migrados continuam legíveis pelo repositório.
       final progress = WorkoutProgressRepository(ana);
       expect(await progress.getCompletedIds(), {'w1'});
-      expect(await progress.getStreakDays(), 1);
     });
 
     test('não sobrescreve dados que a conta já tem', () async {

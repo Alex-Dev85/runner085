@@ -69,8 +69,6 @@ class LegacyDeviceData {
               ? <String, String>{}
               : (jsonDecode(datesRaw) as Map).cast<String, String>(),
           'totalMinutes': total ?? 0,
-          'streakDays': prefs.getInt('progress_streak_days') ?? 0,
-          'lastDate': prefs.getString('progress_last_date'),
         };
       case 'profile':
         final level = prefs.getString('user_profile_level');

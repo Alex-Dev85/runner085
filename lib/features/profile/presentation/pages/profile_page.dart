@@ -12,6 +12,7 @@ import 'package:runner085/features/notifications/presentation/widgets/notificati
 import 'package:runner085/features/plans/domain/enums/race_distance.dart';
 import 'package:runner085/features/plans/presentation/providers/active_plan_provider.dart';
 import 'package:runner085/features/profile/presentation/providers/user_profile_provider.dart';
+import 'package:runner085/features/progress/presentation/providers/training_streak_provider.dart';
 import 'package:runner085/features/progress/presentation/providers/workout_progress_provider.dart';
 
 class ProfilePage extends ConsumerWidget {
@@ -356,8 +357,8 @@ class _StatsCard extends ConsumerWidget {
                           child: _StatItem(
                             icon: Icons.local_fire_department,
                             color: AppColors.secondary,
-                            value: '${progress.streakDays}',
-                            label: 'Dias\nconsecutivos',
+                            value: '${ref.watch(trainingStreakProvider).current}',
+                            label: 'Treinos\nseguidos',
                           ),
                         ),
                         Expanded(

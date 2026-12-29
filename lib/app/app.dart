@@ -13,6 +13,7 @@ import 'package:runner085/core/utils/extensions.dart';
 import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
 import 'package:runner085/features/notifications/presentation/providers/notification_settings_provider.dart';
 import 'package:runner085/features/plans/presentation/providers/active_plan_provider.dart';
+import 'package:runner085/features/progress/presentation/providers/training_streak_provider.dart';
 
 class RunnerApp extends ConsumerWidget {
   const RunnerApp({super.key});
@@ -65,6 +66,8 @@ class _AppLifecycleObserverState extends ConsumerState<_AppLifecycleObserver>
     if (state == AppLifecycleState.resumed) {
       // O usuário pode estar voltando do link de confirmação de e-mail.
       ref.invalidate(emailStatusProvider);
+      // O dia pode ter virado com o app em segundo plano.
+      ref.invalidate(trainingStreakProvider);
     }
     if (state == AppLifecycleState.resumed && !kIsWeb) {
       _onAppResumed();

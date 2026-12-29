@@ -17,40 +17,19 @@ class WorkoutProgressState {
   final Set<String> completedIds;
   final Map<String, DateTime> completedDates;
   final int totalMinutes;
-  final int streakDays;
-  final DateTime? lastTrainingDate;
 
   const WorkoutProgressState({
     required this.completedIds,
     required this.completedDates,
     required this.totalMinutes,
-    required this.streakDays,
-    this.lastTrainingDate,
   });
 
   const WorkoutProgressState.empty()
       : completedIds = const {},
         completedDates = const {},
-        totalMinutes = 0,
-        streakDays = 0,
-        lastTrainingDate = null;
+        totalMinutes = 0;
 
   bool isCompleted(String workoutId) => completedIds.contains(workoutId);
-
-  /// Sequência ainda válida em [now]: continua valendo se o último treino
-  /// foi hoje ou ontem; caso contrário a sequência foi perdida e vale 0.
-  int currentStreak(DateTime now) {
-    final last = lastTrainingDate;
-    if (last == null) return 0;
-    final daysSinceLast = DateTime.utc(now.year, now.month, now.day)
-        .difference(DateTime.utc(last.year, last.month, last.day))
-        .inDays;
-    return daysSinceLast <= 1 ? streakDays : 0;
-  }
-
-  /// Havia uma sequência registrada, mas ela foi perdida.
-  bool isStreakBroken(DateTime now) =>
-      streakDays > 0 && lastTrainingDate != null && currentStreak(now) == 0;
 
   /// Percentual de conclusão em relação ao total de sessões do plano.
   double completionPercent(int totalSessions) =>
@@ -60,15 +39,11 @@ class WorkoutProgressState {
     Set<String>? completedIds,
     Map<String, DateTime>? completedDates,
     int? totalMinutes,
-    int? streakDays,
-    DateTime? lastTrainingDate,
   }) {
     return WorkoutProgressState(
       completedIds: completedIds ?? this.completedIds,
       completedDates: completedDates ?? this.completedDates,
       totalMinutes: totalMinutes ?? this.totalMinutes,
-      streakDays: streakDays ?? this.streakDays,
-      lastTrainingDate: lastTrainingDate ?? this.lastTrainingDate,
     );
   }
 }
@@ -90,16 +65,12 @@ class WorkoutProgressNotifier
       repo.getCompletedIds(),
       repo.getCompletedDates(),
       repo.getTotalMinutes(),
-      repo.getStreakDays(),
-      repo.getLastTrainingDate(),
     ]);
 
     return WorkoutProgressState(
       completedIds: results[0] as Set<String>,
       completedDates: results[1] as Map<String, DateTime>,
       totalMinutes: results[2] as int,
-      streakDays: results[3] as int,
-      lastTrainingDate: results[4] as DateTime?,
     );
   }
 

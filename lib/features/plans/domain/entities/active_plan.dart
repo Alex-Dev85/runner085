@@ -35,8 +35,11 @@ class ActivePlan {
   }
 
   /// Retorna todos os dias que têm treino no período do plano.
-  Set<DateTime> get trainingDays {
-    final days = <DateTime>{};
+  Set<DateTime> get trainingDays => {for (final item in schedule) item.date};
+
+  /// Todos os treinos do plano com a data de cada um, em ordem.
+  List<({DateTime date, Workout workout})> get schedule {
+    final items = <({DateTime date, Workout workout})>[];
     for (var weekIdx = 0; weekIdx < plan.weeks.length; weekIdx++) {
       final week = plan.weeks[weekIdx];
       for (final workout in week.workouts) {
@@ -52,12 +55,12 @@ class ActivePlan {
         // evita datas anteriores ao início quando o plano começa no meio
         // da semana.
         final diff = (workout.dayOfWeek - weekStart.weekday) % 7;
-        days.add(
-          DateTime(weekStart.year, weekStart.month, weekStart.day + diff),
-        );
+        final date =
+            DateTime(weekStart.year, weekStart.month, weekStart.day + diff);
+        items.add((date: date, workout: workout));
       }
     }
-    return days;
+    return items..sort((a, b) => a.date.compareTo(b.date));
   }
 
   DateTime get endDate =>

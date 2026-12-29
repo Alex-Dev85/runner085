@@ -11,6 +11,7 @@ import 'package:runner085/features/auth/presentation/widgets/verify_email_card.d
 import 'package:runner085/features/home/presentation/widgets/week_overview_card.dart';
 import 'package:runner085/features/plans/presentation/providers/active_plan_provider.dart';
 import 'package:runner085/features/plans/presentation/widgets/recommendation_section.dart';
+import 'package:runner085/features/progress/presentation/providers/training_streak_provider.dart';
 import 'package:runner085/features/progress/presentation/providers/workout_progress_provider.dart';
 import 'package:runner085/features/settings/presentation/providers/app_settings_provider.dart';
 import 'package:runner085/features/training/presentation/providers/pace_zones_provider.dart';
@@ -145,31 +146,31 @@ class HomePage extends ConsumerWidget {
               error: (_, __) => const _SectionCard(
                 icon: Icons.emoji_events,
                 title: 'Sequência',
-                subtitle: '0 dias consecutivos',
+                subtitle: 'Não foi possível carregar',
               ),
               data: (progress) {
-                final now = DateTime.now();
-                final streak = progress.currentStreak(now);
-                final plural = streak > 1 ? 's' : '';
+                final streak = ref.watch(trainingStreakProvider);
+                final minutes = '${progress.totalMinutes} min treinados';
                 final String subtitle;
-                if (progress.isStreakBroken(now)) {
-                  final lost = progress.streakDays;
-                  subtitle =
-                      'Sequência de $lost dia${lost > 1 ? 's' : ''} perdida — '
-                      'treine hoje para recomeçar';
-                } else if (streak == 0) {
+                if (streak.isBroken) {
+                  subtitle = 'Sequência de ${_workouts(streak.lost)} perdida — '
+                      'faça o próximo para recomeçar';
+                } else if (streak.current > 0) {
+                  final plural = streak.current > 1 ? 's' : '';
+                  subtitle = '${_workouts(streak.current)} seguido$plural  •  '
+                      '$minutes';
+                } else if (progress.completedIds.isEmpty) {
                   subtitle = 'Nenhum treino ainda';
                 } else {
-                  subtitle = '$streak dia$plural consecutivo$plural  •  '
-                      '${progress.totalMinutes} min treinados';
+                  subtitle = minutes;
                 }
                 return _SectionCard(
-                  icon: progress.isStreakBroken(now)
+                  icon: streak.isBroken
                       ? Icons.local_fire_department_outlined
                       : Icons.local_fire_department,
-                  iconColor: progress.isStreakBroken(now)
+                  iconColor: streak.isBroken
                       ? context.colorScheme.onSurfaceVariant
-                      : (streak > 0 ? AppColors.secondary : null),
+                      : (streak.current > 0 ? AppColors.secondary : null),
                   title: 'Sequência',
                   subtitle: subtitle,
                   onTap: () => context.push(AppRoutes.history),
@@ -186,6 +187,8 @@ class HomePage extends ConsumerWidget {
     );
   }
 }
+
+String _workouts(int count) => '$count treino${count > 1 ? 's' : ''}';
 
 class _SectionCard extends StatelessWidget {
   final IconData icon;

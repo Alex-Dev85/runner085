@@ -7,6 +7,7 @@ import 'package:runner085/features/plans/domain/entities/workout.dart';
 import 'package:runner085/features/plans/presentation/providers/active_plan_provider.dart';
 import 'package:runner085/features/progress/domain/history_entry.dart';
 import 'package:runner085/features/progress/presentation/providers/history_provider.dart';
+import 'package:runner085/features/progress/presentation/providers/training_streak_provider.dart';
 import 'package:runner085/features/progress/presentation/providers/workout_progress_provider.dart';
 import 'package:runner085/features/settings/presentation/providers/app_settings_provider.dart';
 
@@ -60,7 +61,7 @@ class HistoryPage extends ConsumerWidget {
                         completed: progress.completedIds.length,
                         total: totalSessions,
                         totalMinutes: progress.totalMinutes,
-                        streakDays: progress.streakDays,
+                        streak: ref.watch(trainingStreakProvider).current,
                         percent: progress.completionPercent(totalSessions),
                       ),
                     ),
@@ -104,14 +105,14 @@ class _SummaryHeader extends StatelessWidget {
   final int completed;
   final int total;
   final int totalMinutes;
-  final int streakDays;
+  final int streak;
   final double percent;
 
   const _SummaryHeader({
     required this.completed,
     required this.total,
     required this.totalMinutes,
-    required this.streakDays,
+    required this.streak,
     required this.percent,
   });
 
@@ -162,7 +163,7 @@ class _SummaryHeader extends StatelessWidget {
               ),
               Expanded(
                 child: _StatBadge(
-                  value: '$streakDays',
+                  value: '$streak',
                   label: 'Sequência',
                   icon: Icons.local_fire_department_outlined,
                 ),
