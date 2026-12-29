@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:runner085/app/router/app_routes.dart';
+import 'package:runner085/app/theme/app_colors.dart';
 import 'package:runner085/core/utils/extensions.dart';
 import 'package:runner085/core/widgets/app_error_widget.dart';
 import 'package:runner085/core/widgets/app_loading.dart';
@@ -72,14 +73,7 @@ class _WeekContent extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    context.colorScheme.primary,
-                    context.colorScheme.primaryContainer,
-                  ],
-                ),
+                gradient: AppColors.brandGradient,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(

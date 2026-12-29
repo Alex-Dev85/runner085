@@ -122,14 +122,7 @@ class _SummaryHeader extends StatelessWidget {
       margin: const EdgeInsets.all(16),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            context.colorScheme.primary,
-            context.colorScheme.primaryContainer,
-          ],
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -183,7 +176,7 @@ class _SummaryHeader extends StatelessWidget {
               Text(
                 '${total - completed} restantes',
                 style: context.textTheme.bodySmall?.copyWith(
-                  color: Colors.white.withValues(alpha: 0.7),
+                  color: Colors.white.withValues(alpha: 0.85),
                 ),
               ),
             ],
@@ -231,7 +224,7 @@ class _StatBadge extends StatelessWidget {
         Text(
           label,
           style: context.textTheme.labelSmall?.copyWith(
-            color: Colors.white.withValues(alpha: 0.75),
+            color: Colors.white.withValues(alpha: 0.85),
           ),
         ),
       ],
@@ -302,7 +295,7 @@ class _HistoryCard extends StatelessWidget {
               ),
               child: Icon(
                 _iconForType(workout),
-                color: workout.zone.color,
+                color: context.textColor(workout.zone.color),
                 size: 22,
               ),
             ),
@@ -323,7 +316,7 @@ class _HistoryCard extends StatelessWidget {
                   Text(
                     workout.type.displayName,
                     style: context.textTheme.bodySmall?.copyWith(
-                      color: workout.zone.color,
+                      color: context.textColor(workout.zone.color),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -367,16 +360,16 @@ class _HistoryCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.check_circle,
                         size: 12,
-                        color: AppColors.success,
+                        color: context.textColor(AppColors.success),
                       ),
                       const SizedBox(width: 4),
                       Text(
                         _shortDate(date),
                         style: context.textTheme.labelSmall?.copyWith(
-                          color: AppColors.success,
+                          color: context.textColor(AppColors.success),
                           fontWeight: FontWeight.bold,
                         ),
                       ),

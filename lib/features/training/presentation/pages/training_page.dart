@@ -302,7 +302,7 @@ class _ZoneCard extends StatelessWidget {
                         Text(
                           zone.label,
                           style: context.textTheme.labelLarge?.copyWith(
-                            color: zone.color,
+                            color: context.textColor(zone.color),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -321,7 +321,11 @@ class _ZoneCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.speed, size: 16, color: zone.color),
+                          Icon(
+                            Icons.speed,
+                            size: 16,
+                            color: context.textColor(zone.color),
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             pace!,

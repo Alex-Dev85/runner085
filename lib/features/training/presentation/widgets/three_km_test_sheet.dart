@@ -194,7 +194,7 @@ class _ThreeKmTestSheetState extends ConsumerState<ThreeKmTestSheet> {
                         child: Text(
                           zone.label,
                           style: context.textTheme.labelLarge?.copyWith(
-                            color: zone.color,
+                            color: context.textColor(zone.color),
                             fontWeight: FontWeight.bold,
                           ),
                         ),

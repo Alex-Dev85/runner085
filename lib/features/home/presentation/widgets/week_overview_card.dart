@@ -166,12 +166,12 @@ class _DayCell extends StatelessWidget {
         ),
       _DayStatus.done => (
           AppColors.success.withValues(alpha: 0.18),
-          AppColors.success,
+          context.textColor(AppColors.success),
           Icons.check,
         ),
       _DayStatus.missed => (
           AppColors.secondary.withValues(alpha: 0.18),
-          AppColors.secondary,
+          context.textColor(AppColors.secondary),
           Icons.close,
         ),
       _DayStatus.today => (

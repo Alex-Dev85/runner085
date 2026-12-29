@@ -316,7 +316,7 @@ class _TodayWorkoutCard extends StatelessWidget {
         ? AppColors.success.withValues(alpha: 0.15)
         : context.colorScheme.primaryContainer;
     final fg = isCompleted
-        ? AppColors.success
+        ? context.textColor(AppColors.success)
         : context.colorScheme.onPrimaryContainer;
 
     return Card(

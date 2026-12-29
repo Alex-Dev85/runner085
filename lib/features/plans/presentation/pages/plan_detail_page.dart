@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:runner085/app/router/app_routes.dart';
+import 'package:runner085/app/theme/app_colors.dart';
 import 'package:runner085/core/utils/extensions.dart';
 import 'package:runner085/core/widgets/app_error_widget.dart';
 import 'package:runner085/core/widgets/app_loading.dart';
@@ -74,20 +75,19 @@ class _PlanDetailContent extends ConsumerWidget {
       slivers: [
         SliverAppBar.large(
           pinned: true,
-          backgroundColor: scheme.primary,
-          foregroundColor: scheme.onPrimary,
+          backgroundColor: AppColors.primaryDark,
+          foregroundColor: Colors.white,
           flexibleSpace: FlexibleSpaceBar(
             title: Text(
               plan.name,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
             ),
             background: Container(
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [scheme.primary, scheme.primaryContainer],
-                ),
+                gradient: AppColors.brandGradient,
               ),
               child: SafeArea(
                 child: Padding(
@@ -99,7 +99,7 @@ class _PlanDetailContent extends ConsumerWidget {
                       Text(
                         plan.distance.fullName,
                         style: TextStyle(
-                          color: scheme.onPrimary.withValues(alpha: 0.85),
+                          color: Colors.white.withValues(alpha: 0.85),
                           fontSize: 14,
                         ),
                       ),

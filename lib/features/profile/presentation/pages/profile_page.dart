@@ -348,7 +348,7 @@ class _StatsCard extends ConsumerWidget {
                         Expanded(
                           child: _StatItem(
                             icon: Icons.check_circle_outline,
-                            color: AppColors.success,
+                            color: context.textColor(AppColors.success),
                             value: '${progress.completedIds.length}',
                             label: 'Treinos\nconcluídos',
                           ),
@@ -356,7 +356,7 @@ class _StatsCard extends ConsumerWidget {
                         Expanded(
                           child: _StatItem(
                             icon: Icons.local_fire_department,
-                            color: AppColors.secondary,
+                            color: context.textColor(AppColors.secondary),
                             value: '${ref.watch(trainingStreakProvider).current}',
                             label: 'Treinos\nseguidos',
                           ),

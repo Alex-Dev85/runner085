@@ -152,15 +152,15 @@ class _WorkoutContent extends ConsumerWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.check_circle,
-                          color: AppColors.success,
+                          color: context.textColor(AppColors.success),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           'Treino concluído!',
                           style: context.textTheme.titleSmall?.copyWith(
-                            color: AppColors.success,
+                            color: context.textColor(AppColors.success),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -230,14 +230,7 @@ class _Hero extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            workout.zone.color.withValues(alpha: 0.85),
-            workout.zone.color.withValues(alpha: 0.55),
-          ],
-        ),
+        color: workout.zone.color,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -246,7 +239,7 @@ class _Hero extends StatelessWidget {
           Text(
             workout.dayLabel.toUpperCase(),
             style: context.textTheme.labelMedium?.copyWith(
-              color: Colors.white.withValues(alpha: 0.85),
+              color: AppColors.onZone,
               letterSpacing: 1.2,
             ),
           ),
@@ -254,7 +247,7 @@ class _Hero extends StatelessWidget {
           Text(
             workout.title,
             style: context.textTheme.headlineSmall?.copyWith(
-              color: Colors.white,
+              color: AppColors.onZone,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -448,7 +441,7 @@ class _ZoneCard extends ConsumerWidget {
                       Text(
                         workout.zone.label,
                         style: context.textTheme.labelLarge?.copyWith(
-                          color: workout.zone.color,
+                          color: context.textColor(workout.zone.color),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -466,7 +459,11 @@ class _ZoneCard extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         children: [
-                          Icon(Icons.speed, size: 16, color: workout.zone.color),
+                          Icon(
+                            Icons.speed,
+                            size: 16,
+                            color: context.textColor(workout.zone.color),
+                          ),
                           const SizedBox(width: 4),
                           Text(
                             'Ritmo: $pace',

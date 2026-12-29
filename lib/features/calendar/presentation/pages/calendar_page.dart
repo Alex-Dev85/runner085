@@ -142,12 +142,7 @@ class _ActivePlanBanner extends StatelessWidget {
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            context.colorScheme.primary,
-            context.colorScheme.primaryContainer,
-          ],
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -544,7 +539,7 @@ class _WorkoutCard extends ConsumerWidget {
                       Text(
                         workout.type.displayName,
                         style: context.textTheme.bodySmall?.copyWith(
-                          color: workout.zone.color,
+                          color: context.textColor(workout.zone.color),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -567,13 +562,13 @@ class _WorkoutCard extends ConsumerWidget {
                         Icon(
                           Icons.check_circle,
                           size: 14,
-                          color: AppColors.success,
+                          color: context.textColor(AppColors.success),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           'Concluído',
                           style: context.textTheme.labelSmall?.copyWith(
-                            color: AppColors.success,
+                            color: context.textColor(AppColors.success),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
