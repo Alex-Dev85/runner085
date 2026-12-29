@@ -47,6 +47,7 @@ app.*.map.json
 # Firebase — credentials only. firebase_options_*.dart files contain
 # placeholders and are intentionally committed.
 google-services.json
+google-services-prod.json
 GoogleService-Info.plist
 
 # Environment

@@ -73,6 +73,19 @@ funciona) e dados só no aparelho:
 flutter run --dart-define=DEMO_MODE=true
 ```
 
+### Firebase de testes e de produção
+
+| Versão | Projeto | Arquivo do Android (fora do git) |
+|---|---|---|
+| `main.dart` | `runner085-dev` | `android/app/google-services.json` |
+| `main_prod.dart` | `runner085-prod` | `android/app/google-services-prod.json` |
+
+O Gradle escolhe o arquivo pelo `-t`. Para baixar de novo:
+`firebase apps:sdkconfig ANDROID --project <projeto> --out <arquivo>`.
+As regras são publicadas em cada projeto com
+`firebase deploy --only firestore:rules --project <projeto>`. A pasta `site/`
+fica no projeto `runner085-dev`.
+
 ### Assinatura de release (Android)
 
 1. Gerar a chave de upload (guarde o arquivo e as senhas em local seguro —
@@ -104,7 +117,7 @@ bloqueado enquanto faltar a chave ou o Firebase de produção.
 - [x] Integração com Firebase (projeto dev)
 - [x] Dados e preferências separados por usuário (Firestore)
 - [x] Relatórios de erro (Crashlytics, só em release)
-- [ ] Firebase de produção (`firebase_options_prod.dart`)
+- [x] App conectado ao Firebase de produção (`runner085-prod`)
 - [x] Ajuda com perguntas frequentes e envio de feedback
 - [x] Exclusão de conta no app
 - [x] Política de privacidade e página de exclusão (pasta `site/`, publicada em https://runner085.web.app com `firebase deploy --only hosting`)

@@ -1,3 +1,4 @@
+import com.google.gms.googleservices.GoogleServicesTask
 import java.io.FileInputStream
 import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -23,6 +24,21 @@ val keystoreProperties = Properties().apply {
 }
 val hasReleaseKey = keystorePropertiesFile.exists()
 
+// `-t lib/main_prod.dart` usa o Firebase de produção; o resto, o de testes.
+// Os dois arquivos ficam fora do git: baixe-os no console do Firebase ou com
+// `firebase apps:sdkconfig`.
+val isProd = project.findProperty("target")?.toString().orEmpty()
+    .endsWith("main_prod.dart")
+val googleServicesFile =
+    file(if (isProd) "google-services-prod.json" else "google-services.json")
+
+// Em afterEvaluate porque antes disso o plugin sobrescreve a escolha.
+afterEvaluate {
+    tasks.withType<GoogleServicesTask>().configureEach {
+        googleServicesJsonFiles.set(listOf(googleServicesFile))
+    }
+}
+
 android {
     namespace = "com.runner085.runner085"
     compileSdk = flutter.compileSdkVersion
@@ -37,7 +53,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        // Não muda depois de publicado na loja.
         applicationId = "com.runner085.runner085"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -83,17 +99,17 @@ gradle.taskGraph.whenReady {
         if (!hasReleaseKey) {
             problems += "falta android/key.properties (chave de assinatura)"
         }
-        val target = project.findProperty("target")?.toString().orEmpty()
-        if (!target.endsWith("main_prod.dart")) {
+        if (!isProd) {
             problems += "use --target lib/main_prod.dart (Firebase de produção)"
         }
         val prodOptions = rootProject.file("../lib/app/config/firebase_options_prod.dart")
         if (!prodOptions.exists() || prodOptions.readText().contains("YOUR-")) {
             problems += "firebase_options_prod.dart ainda tem valores de exemplo"
         }
-        val googleServices = file("google-services.json")
-        if (googleServices.exists() && googleServices.readText().contains("runner085-dev")) {
-            problems += "android/app/google-services.json é do Firebase de testes"
+        if (isProd && !googleServicesFile.exists()) {
+            problems += "falta android/app/google-services-prod.json"
+        } else if (isProd && !googleServicesFile.readText().contains("runner085-prod")) {
+            problems += "google-services-prod.json não é do projeto runner085-prod"
         }
         if (problems.isNotEmpty()) {
             throw GradleException(
