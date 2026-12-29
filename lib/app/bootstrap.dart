@@ -7,6 +7,7 @@ import 'package:logger/logger.dart';
 import 'package:runner085/app/config/environment.dart';
 import 'package:runner085/app/config/firebase_options_dev.dart' as dev;
 import 'package:runner085/app/config/firebase_options_prod.dart' as prod;
+import 'package:runner085/core/services/error_reporter.dart';
 import 'package:runner085/core/services/notification_service.dart';
 
 final logger = Logger(
@@ -36,6 +37,9 @@ class AppBootstrap {
   static Future<void> initialize(Environment env) async {
     _environment = env;
 
+    // Antes de tudo, para pegar também os erros da própria inicialização.
+    _setupErrorHandling();
+
     // Lock orientation to portrait
     await SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,
@@ -53,9 +57,6 @@ class AppBootstrap {
     if (!kIsWeb) {
       await NotificationService.instance.initialize();
     }
-
-    // Global error handling
-    _setupErrorHandling();
   }
 
   static Future<void> _initializeFirebase(Environment env) async {
@@ -65,6 +66,7 @@ class AppBootstrap {
     };
 
     await Firebase.initializeApp(options: options);
+    await ErrorReporter.initialize();
 
     // Cache offline do Firestore: dados do usuário abrem na hora e
     // escritas feitas sem conexão sincronizam depois. No Android/iOS já vem
@@ -82,6 +84,12 @@ class AppBootstrap {
         error: details.exception,
         stackTrace: details.stack,
       );
+      ErrorReporter.record(
+        details.exception,
+        details.stack,
+        reason: details.context?.toDescription(),
+        fatal: true,
+      );
     };
 
     PlatformDispatcher.instance.onError = (error, stack) {
@@ -90,6 +98,7 @@ class AppBootstrap {
         error: error,
         stackTrace: stack,
       );
+      ErrorReporter.record(error, stack, fatal: true);
       return true;
     };
   }

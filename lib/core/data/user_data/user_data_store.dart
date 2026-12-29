@@ -5,6 +5,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:runner085/core/services/error_reporter.dart';
+
 /// Todos os documentos em `users/{uid}/data`. A exclusão de conta apaga esta
 /// lista, e `firestore.rules` só libera estes nomes: um documento novo precisa
 /// entrar nos dois lugares.
@@ -67,7 +69,11 @@ class FirestoreUserDataStore implements UserDataStore {
     // Erros reais (ex.: permissão negada) são registrados mesmo depois do
     // timeout; o timeout só evita travar a UI sem conexão.
     unawaited(
-      op.catchError((Object e) => debugPrint('UserDataStore $label: $e')),
+      op.catchError((Object e, StackTrace stack) {
+        debugPrint('UserDataStore $label: $e');
+        // O usuário não vê esta falha, e o dado dele não foi salvo.
+        ErrorReporter.record(e, stack, reason: 'UserDataStore $label');
+      }),
     );
     try {
       await op.timeout(_serverAckTimeout);

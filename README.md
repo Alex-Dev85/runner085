@@ -98,11 +98,12 @@ bloqueado enquanto faltar a chave ou o Firebase de produção.
 - [x] Calendário com plano ativo
 - [x] Persistência local (SharedPreferences) do plano selecionado
 - [x] Recomendação automática de plano baseada no perfil
-- [x] Progresso, sequência de dias e histórico de treinos
+- [x] Progresso, sequência de treinos e histórico de treinos
 - [x] Configurações (tema, unidade de distância, frequência semanal)
 - [x] Zonas de ritmo personalizadas pelo teste de 3 km
 - [x] Integração com Firebase (projeto dev)
 - [x] Dados e preferências separados por usuário (Firestore)
+- [x] Relatórios de erro (Crashlytics, só em release)
 - [ ] Firebase de produção (`firebase_options_prod.dart`)
 - [x] Ajuda com perguntas frequentes e envio de feedback
 - [x] Exclusão de conta no app
