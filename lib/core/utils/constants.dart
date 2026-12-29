@@ -24,7 +24,7 @@ class AppConstants {
   static const String keyUserId = 'user_id';
 
   // Validation
-  static const int minPasswordLength = 6;
+  static const int minPasswordLength = 8;
   static const int maxNameLength = 50;
 
   // Training defaults

@@ -88,7 +88,8 @@ flutter run --dart-define=DEMO_MODE=true
 3. `flutter build appbundle -t lib/main_prod.dart`
 
 Sem `key.properties` o release é assinado com a chave de debug (serve para
-testar, mas a Play Store recusa) e o Gradle mostra um aviso.
+testar) e o Gradle mostra um aviso. O `appbundle`, que vai para a loja, é
+bloqueado enquanto faltar a chave ou o Firebase de produção.
 
 ## Status
 

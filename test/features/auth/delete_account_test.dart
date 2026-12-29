@@ -61,9 +61,10 @@ void main() {
 
   test('a lista de documentos bate com as regras e com a migração', () {
     final rules = File('firestore.rules').readAsStringSync();
-    final list = RegExp(r'docId in \[([^\]]*)\]').firstMatch(rules)!.group(1)!;
-    final inRules =
-        RegExp("'([^']+)'").allMatches(list).map((m) => m.group(1)).toSet();
+    final inRules = RegExp("docId == '([^']+)'")
+        .allMatches(rules)
+        .map((m) => m.group(1))
+        .toSet();
     expect(userDataDocs.toSet(), inRules);
     expect(userDataDocs.toSet(), LegacyDeviceData.keysByDoc.keys.toSet());
   });

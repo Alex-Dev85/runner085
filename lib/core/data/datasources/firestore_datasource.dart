@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:runner085/core/data/user_data/user_data_store.dart';
 import 'package:runner085/core/domain/failures/app_failure.dart';
@@ -132,6 +133,18 @@ class FirestoreDatasource {
       return Result.failure(
         AppFailure.unknown(message: e.toString()),
       );
+    }
+  }
+
+  /// Apaga a cópia offline do Firestore neste aparelho. O SDK só permite isso
+  /// com o banco encerrado; ele reabre sozinho no próximo uso.
+  Future<void> clearLocalCache() async {
+    try {
+      await _firestore.terminate();
+      await _firestore.clearPersistence();
+    } catch (e) {
+      // A conta já foi excluída no servidor: não há o que desfazer.
+      debugPrint('Falha ao limpar a cópia local: $e');
     }
   }
 

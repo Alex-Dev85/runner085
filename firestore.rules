@@ -5,14 +5,106 @@ service cloud.firestore {
     // Cada usuário só lê e escreve o próprio perfil e os próprios dados
     // (plano ativo, progresso, perfil de corredor, zonas, preferências) em
     // users/{uid}/data/{doc}.
+    //
+    // As gravações só passam com os campos, tipos e tamanhos que o app usa:
+    // sem isso, uma conta poderia guardar qualquer coisa no banco. Um campo
+    // novo no app precisa ser liberado aqui antes, senão é recusado.
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId) && validUser(userId, incoming());
 
       match /data/{docId} {
-        allow read, write: if request.auth != null
-          && request.auth.uid == userId
-          && docId in ['active_plan', 'progress', 'profile', 'pace_zones', 'settings', 'reminder'];
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && validData(docId, incoming());
       }
+    }
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    // Ausente ou nulo também vale: dados de versões antigas podem ter nulos.
+    function optText(data, field, max) {
+      return data.get(field, null) == null
+        || (data[field] is string && data[field].size() <= max);
+    }
+
+    function optInt(data, field, min, max) {
+      return data.get(field, null) == null
+        || (data[field] is int && data[field] >= min && data[field] <= max);
+    }
+
+    function validUser(userId, data) {
+      return data.keys().hasOnly(['id', 'email', 'displayName', 'photoUrl',
+          'level', 'weeklyGoalKm', 'goalDistance', 'createdAt', 'updatedAt'])
+        && data.get('id', userId) == userId
+        && optText(data, 'email', 320)
+        && optText(data, 'displayName', 100)
+        && optText(data, 'photoUrl', 500)
+        && optText(data, 'level', 20)
+        && optInt(data, 'weeklyGoalKm', 0, 1000)
+        && optText(data, 'goalDistance', 20)
+        && optText(data, 'createdAt', 40)
+        && optText(data, 'updatedAt', 40);
+    }
+
+    function validData(docId, data) {
+      return (docId == 'active_plan' && validActivePlan(data))
+        || (docId == 'progress' && validProgress(data))
+        || (docId == 'profile' && validProfile(data))
+        || (docId == 'pace_zones' && validPaceZones(data))
+        || (docId == 'settings' && validSettings(data))
+        || (docId == 'reminder' && validReminder(data));
+    }
+
+    function validActivePlan(data) {
+      return data.keys().hasOnly(['planId', 'startDate'])
+        && optText(data, 'planId', 100)
+        && optText(data, 'startDate', 40);
+    }
+
+    // completedDates: { id do treino: data }. As regras não percorrem mapas,
+    // então o limite vale para a soma das chaves e dos valores.
+    function validProgress(data) {
+      return data.keys().hasOnly(
+          ['completedDates', 'totalMinutes', 'streakDays', 'lastDate'])
+        && data.get('completedDates', {}) is map
+        && data.get('completedDates', {}).size() <= 1000
+        && data.get('completedDates', {}).keys().join('').size() <= 60000
+        && data.get('completedDates', {}).values().join('').size() <= 40000
+        && optInt(data, 'totalMinutes', 0, 10000000)
+        && optInt(data, 'streakDays', 0, 100000)
+        && optText(data, 'lastDate', 40);
+    }
+
+    function validProfile(data) {
+      return data.keys().hasOnly(['level', 'goalDistance'])
+        && optText(data, 'level', 20)
+        && optText(data, 'goalDistance', 20);
+    }
+
+    function validPaceZones(data) {
+      return data.keys().hasOnly(['testSeconds', 'testDate'])
+        && optInt(data, 'testSeconds', 1, 86400)
+        && optText(data, 'testDate', 40);
+    }
+
+    function validSettings(data) {
+      return data.keys().hasOnly(['distanceUnit', 'weeklyFrequency', 'themeMode'])
+        && optText(data, 'distanceUnit', 20)
+        && optInt(data, 'weeklyFrequency', 1, 7)
+        && optText(data, 'themeMode', 20);
+    }
+
+    function validReminder(data) {
+      return data.keys().hasOnly(['enabled', 'hour', 'minute'])
+        && data.get('enabled', false) is bool
+        && optInt(data, 'hour', 0, 23)
+        && optInt(data, 'minute', 0, 59);
     }
 
     // Reportes de problema e sugestões da tela de Ajuda. O usuário cria em

@@ -138,7 +138,9 @@ class AuthRepositoryImpl implements AuthRepository {
     final dataDeleted = await _firestoreDatasource.deleteUserData(uid);
     if (dataDeleted.isFailure) return dataDeleted;
 
-    return _authDatasource.deleteCurrentUser();
+    final deleted = await _authDatasource.deleteCurrentUser();
+    if (deleted.isSuccess) await _firestoreDatasource.clearLocalCache();
+    return deleted;
   }
 
   /// Busca o perfil em `users/{uid}`. Se o documento não existir, não puder

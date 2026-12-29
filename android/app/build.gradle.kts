@@ -77,6 +77,34 @@ android {
     }
 }
 
+// O pacote da Play Store (appbundle) só sai com a chave de release e o
+// Firebase de produção. APKs de teste não passam por aqui.
+gradle.taskGraph.whenReady {
+    if (hasTask("${project.path}:bundleRelease")) {
+        val problems = mutableListOf<String>()
+        if (!hasReleaseKey) {
+            problems += "falta android/key.properties (chave de assinatura)"
+        }
+        val target = project.findProperty("target")?.toString().orEmpty()
+        if (!target.endsWith("main_prod.dart")) {
+            problems += "use --target lib/main_prod.dart (Firebase de produção)"
+        }
+        val prodOptions = rootProject.file("../lib/app/config/firebase_options_prod.dart")
+        if (!prodOptions.exists() || prodOptions.readText().contains("YOUR-")) {
+            problems += "firebase_options_prod.dart ainda tem valores de exemplo"
+        }
+        val googleServices = file("google-services.json")
+        if (googleServices.exists() && googleServices.readText().contains("runner085-dev")) {
+            problems += "android/app/google-services.json é do Firebase de testes"
+        }
+        if (problems.isNotEmpty()) {
+            throw GradleException(
+                "Pacote da loja bloqueado:\n - " + problems.joinToString("\n - "),
+            )
+        }
+    }
+}
+
 flutter {
     source = "../.."
 }
