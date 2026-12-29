@@ -1,5 +1,6 @@
 import java.io.FileInputStream
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -32,10 +33,6 @@ android {
         // Exigido pelo flutter_local_notifications (APIs java.time em
         // versões antigas do Android).
         isCoreLibraryDesugaringEnabled = true
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
@@ -102,6 +99,12 @@ gradle.taskGraph.whenReady {
                 "Pacote da loja bloqueado:\n - " + problems.joinToString("\n - "),
             )
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = JvmTarget.JVM_17
     }
 }
 
