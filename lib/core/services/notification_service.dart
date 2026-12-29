@@ -4,6 +4,8 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import 'package:runner085/app/theme/app_colors.dart';
+
 /// IDs fixos para cada tipo de notificação.
 class NotificationIds {
   static const int dailyReminder = 1;
@@ -15,6 +17,9 @@ class NotificationIds {
 class NotificationService {
   NotificationService._();
   static final NotificationService instance = NotificationService._();
+
+  /// Silhueta branca: a barra de status do Android ignora as cores do ícone.
+  static const _androidIcon = '@drawable/ic_notification';
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _initialized = false;
@@ -31,7 +36,7 @@ class NotificationService {
     await _setLocalTimezone();
 
     const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+        AndroidInitializationSettings(_androidIcon);
 
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
@@ -145,7 +150,8 @@ class NotificationService {
       channelDescription: 'Lembrete diário para não perder o treino.',
       importance: Importance.high,
       priority: Priority.high,
-      icon: '@mipmap/ic_launcher',
+      icon: _androidIcon,
+      color: AppColors.primaryDark,
     );
 
     const iosDetails = DarwinNotificationDetails(
@@ -198,7 +204,8 @@ class NotificationService {
       channelDescription: 'Informações sobre o treino do dia.',
       importance: Importance.defaultImportance,
       priority: Priority.defaultPriority,
-      icon: '@mipmap/ic_launcher',
+      icon: _androidIcon,
+      color: AppColors.primaryDark,
     );
 
     const iosDetails = DarwinNotificationDetails();

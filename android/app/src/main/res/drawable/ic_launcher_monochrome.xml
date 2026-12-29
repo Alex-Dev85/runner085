@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone temático (Android 13+): o sistema pinta. Desenho original: store/icon.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M38.34,47.81 L44.24,47.81 M33.21,59.34 L42.21,59.34"
+        android:strokeWidth="3.66"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="0.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M61.73,57.09 L67.69,71.16"
+        android:strokeWidth="7.03"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M48.85,71.16 L54.6,38.53 L64.72,38.53 C69.85,38.53 73.27,42.69 72.37,47.81 C71.46,52.94 66.58,57.09 61.45,57.09 L51.33,57.09"
+        android:strokeWidth="7.03"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

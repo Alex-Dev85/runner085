@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra de status: o Android usa só a silhueta. Desenho original: store/icon.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M4.77,8.66 L7.57,8.66 M2.34,14.13 L6.61,14.13"
+        android:strokeWidth="1.73"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M15.86,13.06 L18.69,19.73"
+        android:strokeWidth="3.33"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M9.75,19.73 L12.48,4.26 L17.28,4.26 C19.71,4.26 21.33,6.23 20.9,8.66 C20.48,11.09 18.16,13.06 15.73,13.06 L10.93,13.06"
+        android:strokeWidth="3.33"
+        android:strokeColor="#FFFFFF"
+        android:strokeAlpha="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -49,10 +49,11 @@ class _SplashPageState extends ConsumerState<SplashPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.directions_run,
-              size: 80,
-              color: Theme.of(context).colorScheme.primary,
+            Image.asset(
+              'assets/icons/app_icon.png',
+              width: 96,
+              height: 96,
+              excludeFromSemantics: true,
             ),
             const SizedBox(height: 24),
             Text(
