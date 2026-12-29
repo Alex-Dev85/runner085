@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:firebase_auth/firebase_auth.dart';
 
 import 'package:runner085/core/data/datasources/firebase_auth_datasource.dart';
 import 'package:runner085/core/data/datasources/firestore_datasource.dart';
+import 'package:runner085/core/domain/entities/email_status.dart';
 import 'package:runner085/core/domain/entities/user_entity.dart';
 import 'package:runner085/core/domain/failures/app_failure.dart';
 import 'package:runner085/core/domain/repositories/auth_repository.dart';
@@ -86,6 +89,9 @@ class AuthRepositoryImpl implements AuthRepository {
           userEntity.toJson(),
         );
 
+        // Se falhar, dá para reenviar pelo lembrete no Início.
+        unawaited(_authDatasource.sendEmailVerification());
+
         return Result.success(userEntity);
       },
       failure: (failure) => Result.failure(failure),
@@ -98,6 +104,42 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Result<void>> resetPassword(String email) =>
       _authDatasource.resetPassword(email);
+
+  @override
+  Future<EmailStatus> emailStatus() => _authDatasource.emailStatus();
+
+  @override
+  Future<Result<void>> sendEmailVerification() =>
+      _authDatasource.sendEmailVerification();
+
+  @override
+  Future<Result<void>> requestEmailChange(
+    String newEmail,
+    String password,
+  ) async {
+    final confirmed = await _authDatasource.reauthenticate(password);
+    if (confirmed.isFailure) return confirmed;
+    return _authDatasource.requestEmailChange(newEmail);
+  }
+
+  /// Os dados saem antes do login: depois que a conta deixa de existir, as
+  /// regras do Firestore não permitem mais apagá-los.
+  @override
+  Future<Result<void>> deleteAccount(String password) async {
+    final uid = _authDatasource.currentUser?.uid;
+    if (uid == null) {
+      return Result.failure(
+        const AppFailure.auth(message: 'Entre na conta para excluí-la'),
+      );
+    }
+    final confirmed = await _authDatasource.reauthenticate(password);
+    if (confirmed.isFailure) return confirmed;
+
+    final dataDeleted = await _firestoreDatasource.deleteUserData(uid);
+    if (dataDeleted.isFailure) return dataDeleted;
+
+    return _authDatasource.deleteCurrentUser();
+  }
 
   /// Busca o perfil em `users/{uid}`. Se o documento não existir, não puder
   /// ser lido ou estiver malformado, usa os dados básicos do Firebase Auth
@@ -114,8 +156,24 @@ class AuthRepositoryImpl implements AuthRepository {
     );
     return result.when(
       success: (data) {
+        // O e-mail vale o do Auth: a troca acontece lá, ao abrir o link, e a
+        // cópia do Firestore é atualizada no login seguinte.
+        final email = user.email ?? data['email'];
+        if (email != data['email']) {
+          unawaited(
+            _firestoreDatasource.setDocument(
+              _firestoreDatasource.usersRef,
+              user.uid,
+              {'email': email},
+            ),
+          );
+        }
         try {
-          return UserEntity.fromJson({...data, 'id': user.uid});
+          return UserEntity.fromJson({
+            ...data,
+            'id': user.uid,
+            'email': email,
+          });
         } catch (_) {
           return fallback;
         }

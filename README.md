@@ -103,4 +103,6 @@ testar, mas a Play Store recusa) e o Gradle mostra um aviso.
 - [x] Integração com Firebase (projeto dev)
 - [x] Dados e preferências separados por usuário (Firestore)
 - [ ] Firebase de produção (`firebase_options_prod.dart`)
-- [ ] Exclusão de conta e política de privacidade
+- [x] Ajuda com perguntas frequentes e envio de feedback
+- [x] Exclusão de conta no app
+- [ ] Política de privacidade e página web para pedir a exclusão

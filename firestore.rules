@@ -15,9 +15,12 @@ service cloud.firestore {
       }
     }
 
-    // Reportes de problema e sugestões da tela de Ajuda. O app só cria, em
-    // nome do próprio usuário; a leitura é feita pelo console do Firebase.
+    // Reportes de problema e sugestões da tela de Ajuda. O usuário cria em
+    // nome próprio e só acessa as próprias mensagens, para que a exclusão da
+    // conta possa apagá-las. Ninguém edita.
     match /feedback/{feedbackId} {
+      allow read, delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.createdAt == request.time

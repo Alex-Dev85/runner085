@@ -19,7 +19,8 @@ abstract class FeedbackRepository {
   Future<FeedbackOutcome> send(FeedbackReport report);
 }
 
-/// Firestore: `feedback/{id}`. O app só cria; a leitura é pelo console.
+/// Firestore: `feedback/{id}`. O app cria aqui e só apaga ao excluir a conta;
+/// a leitura é pelo console.
 class FirestoreFeedbackRepository implements FeedbackRepository {
   static const _serverAckTimeout = Duration(seconds: 6);
 

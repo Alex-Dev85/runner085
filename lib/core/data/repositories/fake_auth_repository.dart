@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:runner085/core/domain/entities/email_status.dart';
 import 'package:runner085/core/domain/entities/user_entity.dart';
 import 'package:runner085/core/domain/repositories/auth_repository.dart';
 import 'package:runner085/core/utils/result.dart';
@@ -68,4 +69,22 @@ class FakeAuthRepository implements AuthRepository {
   Future<Result<void>> resetPassword(String email) async {
     return Result.success(null);
   }
+
+  /// O modo demo não envia e-mails.
+  @override
+  Future<EmailStatus> emailStatus() async => EmailStatus.verified;
+
+  @override
+  Future<Result<void>> sendEmailVerification() async => Result.success(null);
+
+  @override
+  Future<Result<void>> requestEmailChange(
+    String newEmail,
+    String password,
+  ) async =>
+      Result.success(null);
+
+  /// No modo demo qualquer senha é aceita, como no login.
+  @override
+  Future<Result<void>> deleteAccount(String password) => signOut();
 }

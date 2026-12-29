@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'package:runner085/core/data/user_data/user_data_store.dart';
 import 'package:runner085/core/domain/failures/app_failure.dart';
 import 'package:runner085/core/utils/constants.dart';
 import 'package:runner085/core/utils/result.dart';
@@ -83,6 +86,47 @@ class FirestoreDatasource {
     } on FirebaseException catch (e) {
       return Result.failure(
         AppFailure.server(message: e.message ?? 'Erro ao salvar'),
+      );
+    } catch (e) {
+      return Result.failure(
+        AppFailure.unknown(message: e.toString()),
+      );
+    }
+  }
+
+  /// Apaga tudo que pertence ao usuário: mensagens da Ajuda, documentos em
+  /// `users/{uid}/data` e o próprio `users/{uid}`.
+  ///
+  /// Só retorna sucesso com a confirmação do servidor.
+  Future<Result<void>> deleteUserData(String uid) async {
+    const timeout = Duration(seconds: 20);
+    const maxBatchSize = 400; // o limite do Firestore é 500
+    try {
+      final feedback = await _firestore
+          .collection('feedback')
+          .where('uid', isEqualTo: uid)
+          .get(const GetOptions(source: Source.server))
+          .timeout(timeout);
+
+      final user = usersRef.doc(uid);
+      final refs = [
+        for (final doc in feedback.docs) doc.reference,
+        for (final doc in userDataDocs) user.collection('data').doc(doc),
+        user,
+      ];
+      for (var start = 0; start < refs.length; start += maxBatchSize) {
+        final batch = _firestore.batch();
+        refs.skip(start).take(maxBatchSize).forEach(batch.delete);
+        await batch.commit().timeout(timeout);
+      }
+      return Result.success(null);
+    } on TimeoutException {
+      return Result.failure(const AppFailure.network());
+    } on FirebaseException catch (e) {
+      return Result.failure(
+        e.code == 'unavailable'
+            ? const AppFailure.network()
+            : AppFailure.server(message: 'Erro ao apagar os dados: ${e.code}'),
       );
     } catch (e) {
       return Result.failure(

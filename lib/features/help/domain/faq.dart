@@ -63,6 +63,17 @@ const faqSections = [
           'senha". Você recebe um link para criar uma nova.',
     ),
     FaqItem(
+      'Como troco meu e-mail?',
+      'Em Perfil > Configurações, toque em "Trocar e-mail". Enviamos um link '
+          'para o novo endereço; depois de abri-lo, entre no app com ele. Seu '
+          'plano e seu progresso continuam na conta.',
+    ),
+    FaqItem(
+      'Como excluo minha conta?',
+      'Em Perfil > Configurações, toque em "Excluir conta" e confirme com '
+          'sua senha. A conta e todos os dados são apagados de vez.',
+    ),
+    FaqItem(
       'Como mudo de quilômetros para milhas?',
       'Em Perfil > Configurações, na opção "Unidade de distância".',
     ),

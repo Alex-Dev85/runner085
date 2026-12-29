@@ -6,6 +6,8 @@ import 'package:runner085/app/router/app_routes.dart';
 import 'package:runner085/app/theme/app_colors.dart';
 import 'package:runner085/core/utils/extensions.dart';
 import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
+import 'package:runner085/features/auth/presentation/widgets/signed_out_card.dart';
+import 'package:runner085/features/auth/presentation/widgets/verify_email_card.dart';
 import 'package:runner085/features/home/presentation/widgets/week_overview_card.dart';
 import 'package:runner085/features/plans/presentation/providers/active_plan_provider.dart';
 import 'package:runner085/features/plans/presentation/widgets/recommendation_section.dart';
@@ -45,6 +47,9 @@ class HomePage extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
+
+            const SignedOutCard(),
+            const VerifyEmailCard(),
 
             // ── Treino de hoje ──────────────────────────────────────────
             activePlanAsync.when(

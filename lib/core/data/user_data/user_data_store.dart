@@ -5,6 +5,18 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// Todos os documentos em `users/{uid}/data`. A exclusão de conta apaga esta
+/// lista, e `firestore.rules` só libera estes nomes: um documento novo precisa
+/// entrar nos dois lugares.
+const userDataDocs = [
+  'active_plan',
+  'progress',
+  'profile',
+  'pace_zones',
+  'settings',
+  'reminder',
+];
+
 /// Armazenamento de documentos de um único usuário.
 ///
 /// Cada "documento" é um mapa JSON identificado por um nome curto

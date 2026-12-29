@@ -4,8 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:runner085/app/providers/theme_provider.dart';
 import 'package:runner085/app/router/app_router.dart';
+import 'package:runner085/app/router/app_routes.dart';
 import 'package:runner085/app/theme/app_theme.dart';
+import 'package:runner085/core/domain/entities/email_status.dart';
+import 'package:runner085/core/providers/core_providers.dart';
 import 'package:runner085/core/services/notification_service.dart';
+import 'package:runner085/core/utils/extensions.dart';
+import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
 import 'package:runner085/features/notifications/presentation/providers/notification_settings_provider.dart';
 import 'package:runner085/features/plans/presentation/providers/active_plan_provider.dart';
 
@@ -57,6 +62,10 @@ class _AppLifecycleObserverState extends ConsumerState<_AppLifecycleObserver>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      // O usuário pode estar voltando do link de confirmação de e-mail.
+      ref.invalidate(emailStatusProvider);
+    }
     if (state == AppLifecycleState.resumed && !kIsWeb) {
       _onAppResumed();
     }
@@ -82,8 +91,30 @@ class _AppLifecycleObserverState extends ConsumerState<_AppLifecycleObserver>
     );
   }
 
+  /// O Firebase encerrou a sessão (troca de e-mail ou de senha, conta
+  /// removida). Sem isto o app continuaria aberto sem conta, com tudo zerado
+  /// e sem salvar nada. Quando é o usuário que sai, a própria tela navega.
+  void _onSessionEnded() {
+    if (ref.read(authNotifierProvider.notifier).endedByUser) return;
+    ref.read(appRouterProvider).go(AppRoutes.login);
+    context.showSnackBar(
+      'Entre novamente. Se você trocou o e-mail, use o novo.',
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(authStateProvider, (previous, next) {
+      final hadUser = previous?.valueOrNull != null;
+      if (hadUser && next.hasValue && next.value == null) _onSessionEnded();
+    });
+    // Em geral o SDK já sai sozinho quando a sessão expira; se não sair, a
+    // saída aqui dispara o aviso acima.
+    ref.listen(emailStatusProvider, (_, next) {
+      if (!next.isLoading && next.valueOrNull == EmailStatus.sessionExpired) {
+        ref.read(authRepositoryProvider).signOut();
+      }
+    });
     // Mantém o lembrete sempre carregado: ao abrir o app e a cada troca de
     // conta ele reagenda (ou cancela) o alarme conforme a conta atual.
     ref.watch(notificationSettingsProvider);

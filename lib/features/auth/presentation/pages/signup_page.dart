@@ -6,6 +6,7 @@ import 'package:runner085/app/router/app_routes.dart';
 import 'package:runner085/core/utils/constants.dart';
 import 'package:runner085/core/utils/extensions.dart';
 import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
+import 'package:runner085/features/auth/presentation/widgets/email_suggestion.dart';
 import 'package:runner085/features/onboarding/data/onboarding_repository.dart';
 
 class SignUpPage extends ConsumerStatefulWidget {
@@ -37,11 +38,13 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
 
   Future<void> _handleSignUp() async {
     if (!_formKey.currentState!.validate()) return;
+    final email = await confirmEmail(context, _emailController);
+    if (email == null || !mounted) return;
 
     setState(() => _isLoading = true);
 
     final result = await ref.read(authNotifierProvider.notifier).signUp(
-          _emailController.text.trim(),
+          email,
           _passwordController.text,
           _nameController.text.trim(),
         );
@@ -138,15 +141,13 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                     prefixIcon: Icon(Icons.email_outlined),
                   ),
                   validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Informe seu e-mail';
-                    }
-                    if (!value.isValidEmail) {
-                      return 'E-mail inválido';
-                    }
+                    final email = value?.trim() ?? '';
+                    if (email.isEmpty) return 'Informe seu e-mail';
+                    if (!email.isValidEmail) return 'E-mail inválido';
                     return null;
                   },
                 ),
+                EmailSuggestion(controller: _emailController),
                 const SizedBox(height: 16),
 
                 // ── Senha ──────────────────────────────────────────────

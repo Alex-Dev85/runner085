@@ -30,7 +30,7 @@ extension StringExtensions on String {
       isEmpty ? '' : '${this[0].toUpperCase()}${substring(1)}';
 
   bool get isValidEmail =>
-      RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(this);
+      RegExp(r'^[\w.+-]+@([\w-]+\.)+[a-zA-Z]{2,}$').hasMatch(this);
 }
 
 extension DateTimeExtensions on DateTime {

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:runner085/app/providers/theme_provider.dart';
+import 'package:runner085/app/router/app_routes.dart';
 import 'package:runner085/core/utils/constants.dart';
 import 'package:runner085/core/utils/extensions.dart';
+import 'package:runner085/features/auth/presentation/providers/auth_provider.dart';
+import 'package:runner085/features/auth/presentation/widgets/change_email_dialog.dart';
+import 'package:runner085/features/auth/presentation/widgets/delete_account_dialog.dart';
 import 'package:runner085/features/settings/domain/distance_unit.dart';
 import 'package:runner085/features/settings/presentation/providers/app_settings_provider.dart';
 
@@ -103,6 +108,27 @@ class SettingsPage extends ConsumerWidget {
                     .read(appSettingsProvider.notifier)
                     .setWeeklyFrequency(value),
               ),
+              const SizedBox(height: 24),
+              const _SectionTitle('Conta'),
+              const SizedBox(height: 8),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.mail_outline),
+                title: const Text('Trocar e-mail'),
+                subtitle: Text(ref.watch(currentUserProvider)?.email ?? ''),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => showChangeEmailDialog(context),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => _deleteAccount(context),
+                icon: const Icon(Icons.delete_forever_outlined),
+                label: const Text('Excluir conta'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: context.colorScheme.error,
+                  minimumSize: const Size.fromHeight(48),
+                ),
+              ),
               const SizedBox(height: 32),
               Center(
                 child: Text(
@@ -118,6 +144,13 @@ class SettingsPage extends ConsumerWidget {
       ),
     );
   }
+}
+
+Future<void> _deleteAccount(BuildContext context) async {
+  final deleted = await showDeleteAccountDialog(context);
+  if (!deleted || !context.mounted) return;
+  context.showSnackBar('Conta excluída.');
+  context.go(AppRoutes.login);
 }
 
 class _SectionTitle extends StatelessWidget {
